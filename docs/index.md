@@ -20,6 +20,11 @@ Use these docs by intent:
 
 The documentation is organized with the [Diataxis](https://diataxis.fr/) approach: tutorials, how-to guides, reference, and explanation each answer a different reader need.
 
+!!! important "Python version support"
+
+    Starting with version 0.33.0, Python 3.10 support has been removed because it has
+    reached end of life (EOL). Python 3.15 is now supported.
+
 ## What It Does
 
 `eoap-cwlwrap` inspects a CWL workflow, adds stage-in steps for `Directory` and `File` inputs, adds stage-out steps for `Directory` and `File` outputs, converts the outer workflow interface to URI-compatible values where needed, and emits a packed CWL graph ready to validate, run, or distribute.
