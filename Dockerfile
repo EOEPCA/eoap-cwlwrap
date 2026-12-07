@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # Stage 1: Build stage
-FROM rockylinux/rockylinux:10.1-minimal AS builder
+FROM rockylinux/rockylinux:10.3-minimal AS builder
 
 # Install necessary build tools
 RUN microdnf -y update && \
@@ -57,7 +57,7 @@ RUN hatch build -t wheel
 
 
 # Stage 2: Final stage
-FROM rockylinux/rockylinux:10.1-minimal AS runtime
+FROM rockylinux/rockylinux:10.3-minimal AS runtime
 
 
 RUN microdnf -y update && \
