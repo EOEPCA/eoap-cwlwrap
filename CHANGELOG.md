@@ -19,6 +19,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.33.0] - 2026-12-03
+
+### Changed
+
+- Bump the package minor version from 0.32.0 to 0.33.0.
+- Require Python 3.11 or newer, remove the Python 3.10 classifier, and add the Python 3.15 classifier.
+- Set the Hatch test matrix and package workflow Python matrix to Python 3.11–3.15.
+- Remove the local editable `transpiler-mate-api` override from `[tool.uv.sources]`.
+- Document Python version support in the README and documentation landing page with notices for version 0.33.0.
+
 ## [0.32.0] - 2026-09-27
 
 ### Added
@@ -168,7 +178,8 @@ the project history up to `v0.26.0`.
   `SubworkflowFeatureRequirement`.
 - Fix documentation, generated diagrams, CI configuration, and container builds.
 
-[Unreleased]: https://github.com/EOEPCA/eoap-cwlwrap/compare/v0.32.0...HEAD
+[Unreleased]: https://github.com/EOEPCA/eoap-cwlwrap/compare/v0.33.0...HEAD
+[0.33.0]: https://github.com/EOEPCA/eoap-cwlwrap/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/EOEPCA/eoap-cwlwrap/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/EOEPCA/eoap-cwlwrap/compare/v0.30.0...v0.31.0
 [0.30.0]: https://github.com/EOEPCA/eoap-cwlwrap/compare/v0.29.0...v0.30.0

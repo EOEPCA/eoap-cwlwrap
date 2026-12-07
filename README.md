@@ -19,6 +19,10 @@ It ensures:
 - **Reusable, modular design** by keeping each step in its own file.
 - **Packed output** ready for execution or distribution.
 
+> [!IMPORTANT]
+> Starting with version 0.33.0, Python 3.10 support has been removed because it has
+> reached end of life (EOL). Python 3.15 is now supported.
+
 ## Contribute
 
 Submit a [Github issue](https://github.com/EOEPCA/eoap-cwlwrap/issues) if you have comments or suggestions.
