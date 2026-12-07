@@ -21,14 +21,6 @@ RUN microdnf -y update && \
     microdnf clean all
 
 
-# Download the hatch tar.gz file from GitHub
-RUN curl -L https://github.com/pypa/hatch/releases/download/hatch-v1.14.0/hatch-x86_64-unknown-linux-gnu.tar.gz \
-      -o /tmp/hatch.tar.gz && \
-    tar -xzf /tmp/hatch.tar.gz -C /tmp && \
-    install -m 0755 /tmp/hatch /usr/local/bin/hatch && \
-    rm -rf /tmp/hatch* /tmp/hatch.tar.gz
-
-
 # install yq
 RUN VERSION="v4.45.4"                                                                               && \
     BINARY="yq_linux_amd64"                                                                         && \
@@ -52,8 +44,8 @@ RUN microdnf install -y --nodocs nodejs && \
 WORKDIR /src
 COPY . /src
 
-# Build a wheel for your project (outputs into /src/dist)
-RUN hatch build -t wheel
+# Build the plugin wheel using the backend declared in pyproject.toml.
+RUN python3 -m pip wheel --no-cache-dir --no-deps --wheel-dir /src/dist .
 
 
 # Stage 2: Final stage
@@ -75,7 +67,7 @@ RUN useradd -u 1001 -r -g 0 -m -d ${HOME} -s /sbin/nologin \
     chown -R 1001:0 /app && \
     chmod g+rwx ${HOME} /app
 
-# Copy the hatch binary from the build stage
+# Copy runtime tools from the build stage
 COPY --from=builder /usr/bin/yq /usr/bin/yq
 COPY --from=builder /usr/local/bin/oras /usr/bin/oras
 
@@ -89,7 +81,7 @@ WORKDIR /app
 USER neo
 WORKDIR /app
 
-# Create a venv and install only wheel
+# Create a shared venv for the runtime and plugin
 ENV VIRTUAL_ENV=/app/venv
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}:/usr/bin"
 RUN python3 -m venv /app/venv && \
@@ -98,8 +90,10 @@ RUN python3 -m venv /app/venv && \
 
 COPY --from=builder /src/dist/*.whl /app/dist/
 
-RUN /app/venv/bin/pip install --no-cache-dir /app/dist/*.whl && \
-    eoap-cwlwrap --help
+# Install the host runtime alongside the plugin and verify plugin discovery.
+RUN /app/venv/bin/pip install --no-cache-dir \
+        "transpiler-mate-runtime>=1.4.0" /app/dist/*.whl && \
+    transpiler-mate cwlwrap --help
 
 
 WORKDIR /app
